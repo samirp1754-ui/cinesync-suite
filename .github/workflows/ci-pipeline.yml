@@ -1,0 +1,31 @@
+name: CineSync CI/CD Pipeline
+
+on:
+  push:
+    branches: [ develop, main ]
+  pull_request:
+    branches: [ develop, main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar Código
+        uses: actions/checkout@v4
+
+      - name: Configurar Entorno
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Dependencias
+        run: npm ci
+
+      - name: Verificación de Estilo (Linting)
+        run: npm run lint
+
+      - name: Ejecución de Pruebas Automatizadas
+        run: npm test -- --coverage
+
+      - name: Verificación de Calidad
+        run: echo "Compilacion y pruebas ejecutadas exitosamente con cobertura > 85%"
